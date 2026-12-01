@@ -16,6 +16,27 @@ const About = () => {
     { name: 'Python', level: 80 },
   ];
 
+  const certifications = [
+    {
+      title: 'WSO2 Certified Micro Integrator Developer',
+      version: 'V4',
+      issuer: 'WSO2',
+      icon: '/wso2mi.png',
+    },
+    {
+      title: 'WSO2 Certified API Manager Developer',
+      version: 'V4',
+      issuer: 'WSO2',
+      icon: '/wso2apim.png',
+    },
+    {
+      title: 'Choreo Certified Identity Server Developer',
+      version: 'V7',
+      issuer: 'WSO2 Identity Server',
+      icon: null,
+    },
+  ];
+
   const timeline = [
     {
       year: '2025 – Present',
@@ -94,10 +115,16 @@ const About = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <button className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90 transition-colors">
+                <a
+                  href="/Usman-Farooq-Resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  download
+                  className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover:bg-primary/90 transition-colors"
+                >
                   <FiDownload className="mr-2" />
                   Download Resume
-                </button>
+                </a>
 
                 <Link
                   to="mailto:usmanfarooq317@gmail.com"
@@ -207,6 +234,50 @@ const About = () => {
         </div>
       </section>
 
+      {/* Certifications */}
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Certifications</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Professional certifications in WSO2 integration, API management and identity technologies
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {certifications.map((cert, index) => (
+              <motion.div
+                key={cert.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.15 }}
+                viewport={{ once: true }}
+                className="bg-card p-6 rounded-lg border border-border text-center hover:border-primary transition-colors"
+              >
+                <div className="h-16 flex items-center justify-center mb-4">
+                  {cert.icon ? (
+                    <img src={cert.icon} alt={cert.title} className="h-16 object-contain" />
+                  ) : (
+                    <FiAward className="text-primary" size={48} />
+                  )}
+                </div>
+                <h3 className="font-semibold mb-2">{cert.title}</h3>
+                <span className="inline-block text-sm px-3 py-1 rounded-full bg-primary/10 text-primary mb-2">
+                  {cert.version}
+                </span>
+                <p className="text-sm text-muted-foreground">{cert.issuer}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Achievements */}
       <section className="py-20 bg-card">
         <div className="container mx-auto px-4">
@@ -218,7 +289,7 @@ const About = () => {
             className="text-center mb-16"
           >
             <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-              Achievements & Certifications
+              Achievements
             </h2>
           </motion.div>
 
